@@ -4,7 +4,7 @@ title: Linux Desktop Environment
 description: how I set up a linux development computer
 category: computing
 tags: linux software-choices
-modified_date: 2026-01-25
+modified_date: 2026-12-09
 ---
 
 Linux for first party terminal/docker/server like experience. Whilst mac OS has a great terminal, it uses a virtual machine for docker and that is just annoying. Windows is just...not great for how I want to develop.
@@ -108,7 +108,7 @@ Configure chrome for maximum privacy, dark theme, and extensions (password manag
 
 Instead of Hardware Indicator Sensors I started using [this particular system monitor](https://extensions.gnome.org/extension/120/system-monitor/) which is a bit more interesting and less buggy in my experience. Unfortunately it seems to not be updated any more however there is a [new fork](https://extensions.gnome.org/extension/3010/system-monitor-next/) which works nicely. Don't forget to `sudo apt install gir1.2-gtop-2.0 gir1.2-nm-1.0 gir1.2-clutter-1.0` and maybe `sudo apt-get install lm-sensors && sudo service kmod start && sudo sensors-detect` although it doesn't seem I have many sensors available to me which is odd. If the plugin isn't changing when you update the preferences, just lock and unlock and that should be enough to apply your latest preferences. Also don't forget `sudo apt install htop` for some backup in looking at your systems status.
 
-I have started using [Burn My Windows](https://extensions.gnome.org/extension/4679/burn-my-windows/) to make things a little more snazzy. If you find that the computer sleeping the monitors re arranges your windows (or worse, crashes the whole computer) you can use [unblank](https://extensions.gnome.org/extension/1414/unblank/) to keep the screens awake at all times to make using the computer easier.
+I have started using [Burn My Windows](https://extensions.gnome.org/extension/4679/burn-my-windows/) to make things a little more snazzy. If you find that the computer sleeping the monitors re arranges your windows (or worse, crashes the whole computer) you can use [unblank](https://extensions.gnome.org/extension/1414/unblank/) to keep the screens awake at all times to make using the computer easier. I also added [Now Playing Card](https://extensions.gnome.org/extension/10736/now-playing-card/) which is very neat.
 
 If you're really into gnome extensions, this [extension manager](https://flathub.org/apps/details/com.mattjakeman.ExtensionManager) would be a good install.
 
