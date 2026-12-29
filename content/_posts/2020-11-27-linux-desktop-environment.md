@@ -4,7 +4,7 @@ title: Linux Desktop Environment
 description: how I set up a linux development computer
 category: computing
 tags: linux software-choices
-modified_date: 2026-12-09
+modified_date: 2026-12-29
 ---
 
 Linux for first party terminal/docker/server like experience. Whilst mac OS has a great terminal, it uses a virtual machine for docker and that is just annoying. Windows is just...not great for how I want to develop.
@@ -12,6 +12,10 @@ Linux for first party terminal/docker/server like experience. Whilst mac OS has 
 I've always used Ubuntu/Debian based so I am more comfortable there. Zorin OS is based on Ubuntu with simpler theming than most other distributions and very polished.
 
 The only thing that has irked me about Zorin OS so far is that somehow suspend on screen lock got enabled and neither of my computers recovered properly so definitely check that before progressing too far. I think I found it under Privacy and Screen in the settings
+
+If you are using real Debian then firstly you need to extend the PATH to include all the `sbin` directories. The easiest fix is to append `PATH="$PATH:/usr/local/sbin:/usr/sbin:/sbin"` to `/etc/bash.bashrc` with nano. Now you can `su` to root and then `usermod -aG sudo wp` and a cheeky reboot.
+
+apt kept using ipv6 so I went to `sudo vim /etc/apt/apt.conf.d/99-force-ipv4` with `Acquire::ForeIPv4 "true";` (thanks https://askubuntu.com/a/781118)
 
 ### Cosmetics
 
@@ -56,8 +60,7 @@ cd ~/.bash
 git clone https://github.com/jimeh/git-aware-prompt.git
 ```
 
-Finally, add the following files without `.bash` to the completions folder
-(which you can find with `pkg-config --variable=completionsdir bash-completion`)
+Finally, add the following files without `.bash` to the completions folder (which you can find with `pkg-config --variable=completionsdir bash-completion` if you install pkg-config from apt)
 
 - [https://raw.githubusercontent.com/ahmetb/kubectx/master/completion/kubens.bash](https://raw.githubusercontent.com/ahmetb/kubectx/master/completion/kubens.bash)
 - [https://raw.githubusercontent.com/ahmetb/kubectx/master/completion/kubectx.bash](https://raw.githubusercontent.com/ahmetb/kubectx/master/completion/kubectx.bash)
@@ -67,12 +70,12 @@ If you want a windows-like hostname then you can do something like this and rebo
 
 ### Software
 
-Zorin OS should have flatpak installed and set up, can check with `sudo flatpak remote-list` then if you can't see flathub `sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo`. Ubuntu doesn't have flatpak or the default software centre so you need to `sudo apt install flatpak` AND `sudo apt install gnome-software --install-suggests` and then just don't open the default app centre.
+Zorin OS should have flatpak installed and set up, can check with `sudo flatpak remote-list` then if you can't see flathub `sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo`. Ubuntu doesn't have flatpak or the default software centre so you need to `sudo apt install flatpak` AND `sudo apt install gnome-software --install-suggests` and then just don't open the default app centre. If you already have gnome-software installed then you probably need to `sudo apt install gnome-software-plugin-flatpak`, the software program should then prompt you to restart or you can `killall gnome-software`.
 
 Remove unwanted apps from software centre (worth checking the ones you leave which could be super old like Remmina which is much newer in flatpak form). You should use the app list to check if any things you don't want are installed via apt, (i.e. libreoffice). Unfortunately, you will also need to manually remove libreoffice-common via apt in your terminal.
 
 now software centre can install flatpak apps
-- flameshot
+- flameshot or gradia if you want to be cooler about it
 - peek
 - vlc
 - ~filezilla~ apparently the flatpak version is [effectively abandoned](https://github.com/flathub/org.filezillaproject.Filezilla/issues/103) and I haven't used it in ages so
@@ -86,6 +89,8 @@ now software centre can install flatpak apps
 - chromium
 - ~opera~ I'm using a firefox fork instead, currently floorp
 - Antares SQL
+- Inkscape
+- Gear Lever
 
 if you have a microphone or fancy speakers
 - PulseAudio Volume Control
@@ -110,17 +115,21 @@ Instead of Hardware Indicator Sensors I started using [this particular system mo
 
 I have started using [Burn My Windows](https://extensions.gnome.org/extension/4679/burn-my-windows/) to make things a little more snazzy. If you find that the computer sleeping the monitors re arranges your windows (or worse, crashes the whole computer) you can use [unblank](https://extensions.gnome.org/extension/1414/unblank/) to keep the screens awake at all times to make using the computer easier. I also added [Now Playing Card](https://extensions.gnome.org/extension/10736/now-playing-card/) which is very neat.
 
+If you have raw gnome from debian then you probably want [a tray](https://extensions.gnome.org/extension/615/appindicator-support/)
+
 If you're really into gnome extensions, this [extension manager](https://flathub.org/apps/details/com.mattjakeman.ExtensionManager) would be a good install.
 
 Finally there is [Modern CSV](https://www.moderncsv.com) which is ridiculously efficient at editing CSV files, much better than ONLYOFFICE at this.
 
 #### Development Stuff
 
-`sudo add-apt-repository ppa:ondrej/php`
+`sudo add-apt-repository ppa:ondrej/php` (for debian you'll have to use the sources instructions from the server configuration)
 
-`sudo add-apt-repository ppa:git-core/ppa`
+`sudo add-apt-repository ppa:git-core/ppa` (for debian 13, you should be able to use noble from the ppa)
 
-`sudo apt update && sudo apt upgrade -y && sudo apt install -y gnupg vim curl git make gcc net-tools fonts-firacode dnsutils feh whois pinentry-gnome3 ttf-ancient-fonts zip unzip xclip ssh-client ttf-mscorefonts-installer dconf-editor icedtea-netx`
+`sudo apt update && sudo apt upgrade -y && sudo apt install -y gnupg vim curl git make gcc net-tools fonts-firacode dnsutils feh whois pinentry-gnome3 ttf-ancient-fonts zip unzip xclip ssh-client dconf-editor icedtea-netx libfuse2t64`
+
+You probably also want `ttf-mscorefonts-installer` however you have to append `contrib` on the deb.debian.org lines in `/etc/apt/sources.list` if you aren't on zorin.
 
 Install your php versions of choice, i.e. `sudo apt install -y php7.4-cli` or `sudo apt install -y php8.0-cli`. Actually you probably want to install both to validate everything you do and then choose the one you want to use with `sudo update-alternatives --config php`.
 
@@ -149,7 +158,12 @@ rm -rf pass-extension-tail-1.2.0/ password-store-1.7.4* v1.2.0.zip;
 
 These may install to `/usr/lib/password-store/extensions` so make sure the completions are in the folder you found earlier.
 
+If you have finally been forced to wayland then you probably need to give up after you compile wmenu which will need you to `sudo apt install meson ninja-build` and `sudo apt-get build-dep cairo`. Then you can clone and build
+https://codeberg.org/adnano/wmenu but spoiler alert, this is pointless until gnome supports wayland layer shell so you can do all this and just get error messages anyway.
+
 #### HeidiSQL (and Windows support)
+
+This is probably pointless now heidisql comes in flatpak form but whatever.
 
 install zorin-windows-app-support (with apt) or via the software store.
 
@@ -222,12 +236,15 @@ clear all printscreen keyboard shortcuts with backspace and set keyboard shortcu
 - Home folder - super + e
 - Hide window - ctrl + alt + zero
 - Flameshot (flatpak run org.flameshot.Flameshot gui) - print
+- Gradia (flatpak run be.alexandervanhee.gradia --screenshot=INTERACTIVE) - print
 - passmenu --no-username - ctrl + alt + p
 - passmenu --type - ctrl + alt + shift + p
 
 Don't forget that if you don't have a print key, you could borrow the windows print screen shortcut or just Ctrl Alt Shift S even.
 
-Being a portrait screen fan, Flameshot sometimes struggles with the mismatched resolutions and monitor locations so I leave Ctrl Alt Shift R as screen record and then swap back to screenshot for basic ones until Flameshot sorts its life out. Unfortunately the built in Ubuntu screenshot tool insists on making files so I end up doing `mv ~/Pictures/Screenshots ~/Pictures/Screenshots.old && ln -s /dev/null ~/Pictures/Screenshots`.
+Also you should probably go to `org.gnome.mutter.keybindings.switch-monitor` and remove Super + p so you don't troll yourself in the future. Don't forget that custom keybindings are in `org.gnome.settings-daemon.plugins.media-keys.custom-keybindings`.
+
+Being a portrait screen fan, Flameshot sometimes struggles with the mismatched resolutions and monitor locations so I leave Ctrl Alt Shift R as screen record and then swap back to screenshot for basic ones until Flameshot sorts its life out. Unfortunately the built in Ubuntu screenshot tool insists on making files so I end up doing `mv ~/Pictures/Screenshots ~/Pictures/Screenshots.old && ln -s /dev/null ~/Pictures/Screenshots`. If you're using Gradia, make sure to change the setting so that screenshots are deleted on exit.
 
 You will need to specify the full path to passmenu if it isn't in the regular $PATH and you might have to set the keys for passmenu in dconf-editor if the UI won't let you.
 
@@ -306,6 +323,8 @@ and then in .gitconfig-whatever you just have your email address
 The break timer application should be set up with "a mix of short breaks and long breaks" so you can do the 20 second break every 20 minutes (to relax your eyes by looking at something 20 feet away) and a 4 minute break every hour so you remember to get up and make a drink.
 
 Finally, Zorin comes with a service called touchegg installed and running by default. If you don't have a touchscreen or trackpad directly connected you can probably disable it to save some memory.
+
+If you have a wireguard file, `sudo apt install wireguard-tools` and make sure the file ends up in /etc/wireguard and then you can `sudo wg-quick up <file>` OR `sudo systemctl enable --now wg-quick@synergi-tech`.
 
 ### Future Things To Remember
 
