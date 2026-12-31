@@ -4,7 +4,7 @@ title: Linux Desktop Environment
 description: how I set up a linux development computer
 category: computing
 tags: linux software-choices
-modified_date: 2026-12-29
+modified_date: 2026-12-31
 ---
 
 Linux for first party terminal/docker/server like experience. Whilst mac OS has a great terminal, it uses a virtual machine for docker and that is just annoying. Windows is just...not great for how I want to develop.
@@ -87,10 +87,11 @@ now software centre can install flatpak apps
 - gnome web (for safari-related debugging)
 - break timer
 - chromium
-- ~opera~ I'm using a firefox fork instead, currently floorp
+- ~opera~ I'm using a firefox fork instead, currently floorp (don't forget about using the floorp hub to tweak all the appearance settings). waterfox and librewolf are definitely prettier BUT their privacy focus means using them as a persistent email client doesn't work as you have to log in all the time
 - Antares SQL
 - Inkscape
 - Gear Lever
+- Flatseal (allow heidi to see your real downloads for example)
 
 if you have a microphone or fancy speakers
 - PulseAudio Volume Control
@@ -325,6 +326,8 @@ The break timer application should be set up with "a mix of short breaks and lon
 Finally, Zorin comes with a service called touchegg installed and running by default. If you don't have a touchscreen or trackpad directly connected you can probably disable it to save some memory.
 
 If you have a wireguard file, `sudo apt install wireguard-tools` and make sure the file ends up in /etc/wireguard and then you can `sudo wg-quick up <file>` OR `sudo systemctl enable --now wg-quick@synergi-tech`.
+
+Finally finally, check out the power settings to make sure your desktop computer is in performance mode and also disable any sleep timeouts but leave the lock timeouts in just in case.
 
 ### Future Things To Remember
 
